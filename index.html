@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نادي نسر البحيرة الرياضي</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #0b0b0b; color: #fff; display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px; background: #141414; border-left: 2px solid #d4af37;
+      padding: 25px 15px; flex-shrink: 0;
+    }
+    .logo-title { color: #d4af37; text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 5px; }
+    .founded {
+      color: #aaa; text-align: center; font-size: 13px; margin-bottom: 25px;
+      border-bottom: 1px solid #333; padding-bottom: 15px;
+    }
+    .menu-btn {
+      display: block; width: 100%; padding: 12px 15px; margin-bottom: 10px;
+      background: #1e1e1e; color: #fff; border: 1px solid #333; border-radius: 8px;
+      text-align: right; font-size: 15px; cursor: pointer;
+    }
+    .menu-btn:hover, .menu-btn.active {
+      background: #d4af37; color: #111; font-weight: bold; border-color: #d4af37;
+    }
+
+    .content { flex: 1; padding: 35px; max-width: 850px; margin: 0 auto; }
+    .card {
+      background: #161616; border: 1.5px solid #d4af37;
+      border-radius: 14px; padding: 25px; margin-bottom: 20px;
+    }
+    h1, h2 { color: #d4af37; margin-top: 0; }
+
+    .years-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+    .year-btn {
+      background: #222; color: #d4af37; border: 1.5px solid #d4af37;
+      padding: 16px; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer;
+    }
+    .year-btn:hover { background: #d4af37; color: #111; }
+
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 6px; color: #e2e2e2; font-size: 14px; }
+    input, select {
+      width: 100%; padding: 10px 12px; background: #0f0f0f;
+      border: 1px solid #444; border-radius: 8px; color: #fff; font-size: 15px;
+    }
+    .submit-btn {
+      width: 100%; padding: 14px; background: #d4af37; color: #111;
+      border: none; border-radius: 10px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo-title">نادي نسر البحيرة الرياضي</div>
+    <div class="founded">تأسيس عام 2025</div>
+    <button class="menu-btn active" onclick="showSection('players', this)">تقديم اللاعبين</button>
+    <button class="menu-btn" onclick="showSection('membership', this)">تقديم على العضوية</button>
+    <button class="menu-btn" onclick="showSection('contact', this)">تواصل</button>
+    <button class="menu-btn" onclick="showSection('inquiries', this)">استفسارات</button>
+  </div>
+
+  <div class="content">
+    <div id="players" class="section">
+      <div class="card">
+        <h1>تقديم اللاعبين</h1>
+        <p>اختر مواليد اللاعب عشان تظهرلك استمارة التقديم:</p>
+        <div class="years-grid">
+          <button class="year-btn" onclick="openForm('2007')">مواليد 2007</button>
+          <button class="year-btn" onclick="openForm('2008')">مواليد 2008</button>
+          <button class="year-btn" onclick="openForm('2009')">مواليد 2009</button>
+          <button class="year-btn" onclick="openForm('2010')">مواليد 2010</button>
+          <button class="year-btn" onclick="openForm('2011')">مواليد 2011</button>
+          <button class="year-btn" onclick="openForm('2012')">مواليد 2012</button>
+        </div>
+      </div>
+
+      <div id="formCard" class="card hidden">
+        <h2 id="formTitle">استمارة تقديم مواليد</h2>
+        <form action="https://formsubmit.co/1470alaa@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="تقديم لاعب جديد - نادي نسر البحيرة الرياضي">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" id="birthYearInput" name="المواليد" value="">
+
+          <div class="form-group">
+            <label>اسم اللاعب رباعي:</label>
+            <input type="text" name="الاسم_الرباعي" required>
+          </div>
+          <div class="form-group">
+            <label>الرقم القومي (رقم البطاقة):</label>
+            <input type="text" name="الرقم_القومي" required>
+          </div>
+          <div class="form-group">
+            <label>رقم ولي الأمر:</label>
+            <input type="tel" name="رقم_ولي_الأمر" required>
+          </div>
+          <div class="form-group">
+            <label>رقم واتساب اللاعب أو ولي الأمر:</label>
+            <input type="tel" name="رقم_الواتساب" required>
+          </div>
+          <div class="form-group">
+            <label>صورة شخصية للاعب:</label>
+            <input type="file" name="الصورة_الشخصية" accept="image/*" required>
+          </div>
+          <div class="form-group">
+            <label>عنوان اللاعب:</label>
+            <input type="text" name="العنوان" required>
+          </div>
+          <div class="form-group">
+            <label>هل كان عنده إصابات قبل كده؟</label>
+            <select name="إصابات_سابقة" required>
+              <option value="">اختر...</option>
+              <option value="لا">لا</option>
+              <option value="نعم">نعم</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>هل عامل عمليات قبل كده؟</label>
+            <select name="عمليات_سابقة" required>
+              <option value="">اختر...</option>
+              <option value="لا">لا</option>
+              <option value="نعم">نعم</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">إرسال</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="membership" class="section hidden"><div class="card"><h2>تقديم على العضوية</h2><p>قريباً.</p></div></div>
+    <div id="contact" class="section hidden"><div class="card"><h2>تواصل</h2><p>قريباً.</p></div></div>
+    <div id="inquiries" class="section hidden"><div class="card"><h2>استفسارات</h2><p>قريباً.</p></div></div>
+  </div>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function openForm(year) {
+      document.getElementById('formCard').classList.remove('hidden');
+      document.getElementById('formTitle').innerText = 'استمارة تقديم - مواليد ' + year;
+      document.getElementById('birthYearInput').value = year;
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
